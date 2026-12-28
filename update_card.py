@@ -16,8 +16,7 @@ def api(path):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": USER}
     if token := os.getenv("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(
-        f"https://api.github.com{path}", headers=headers)
+    req = urllib.request.Request(f"https://api.github.com{path}", headers=headers)
     with urllib.request.urlopen(req, timeout=30) as res:
         return json.load(res)
 
@@ -54,8 +53,7 @@ def rain():
             for i in range(14)
         )
         dur = random.uniform(5, 12)
-        cols.append(
-            f'<g class="rain" style="animation-duration:{dur:.1f}s;animation-delay:-{random.uniform(0, dur):.1f}s">{chars}</g>')
+        cols.append(f'<g class="rain" style="animation-duration:{dur:.1f}s;animation-delay:-{random.uniform(0, dur):.1f}s">{chars}</g>')
     return f'<g fill="#00ff41" opacity="0.22">{"".join(cols)}</g>'
 
 
@@ -85,14 +83,11 @@ def main():
     line(210, text(30, 210, "> " + mode(now.hour)))
     cmd(240, "git log --recent")
     for i, repo in enumerate(own[:3]):
-        pushed = datetime.fromisoformat(
-            repo["pushed_at"].replace("Z", "+00:00")).astimezone(TZ)
+        pushed = datetime.fromisoformat(repo["pushed_at"].replace("Z", "+00:00")).astimezone(TZ)
         y = 262 + i * 22
-        line(y, text(30, y, f"[{pushed:%d %b}]", "d"),
-             text(110, y, repo["name"][:32]))
+        line(y, text(30, y, f"[{pushed:%d %b}]", "d"), text(110, y, repo["name"][:32]))
     cmd(338, "cat stats.log")
-    line(360, text(
-        30, 360, f'repos={user["public_repos"]}  stars={stars}  followers={user["followers"]}'))
+    line(360, text(30, 360, f'repos={user["public_repos"]}  stars={stars}  followers={user["followers"]}'))
     for i, (name, count) in enumerate(langs.most_common(3)):
         y = 384 + i * 22
         filled = round(20 * count / total)
@@ -105,8 +100,7 @@ def main():
     cmd(480, "sudo rm -rf /bugs")
     line(502, text(30, 502, "Permission denied: the bugs have root access.", "r"))
     cmd(530, "fortune")
-    line(550, text(30, 550, random.choice(JOKES), "g"),
-         '<rect class="cursor" x="520" y="538" width="9" height="15" fill="#00ff41"/>')
+    line(550, text(30, 550, random.choice(JOKES), "g"), '<rect class="cursor" x="520" y="538" width="9" height="15" fill="#00ff41"/>')
 
     clips, body = [], []
     for i, (content, y) in enumerate(lines):
@@ -132,11 +126,9 @@ def main():
         '<rect width="100%" height="40" fill="#061506"/>'
         '<circle cx="22" cy="20" r="6" fill="#ff5f56"/><circle cx="42" cy="20" r="6" fill="#ffbd2e"/>'
         '<circle cx="62" cy="20" r="6" fill="#27c93f"/>'
-        + text(410, 25, "THE MATRIX has you — hsmamir",
-               "g", 'text-anchor="middle"')
+        + text(410, 25, "THE MATRIX has you — hsmamir", "g", 'text-anchor="middle"')
         + "".join(body)
-        + text(805, HEIGHT + 20,
-               f"last sync: {now:%Y-%m-%d %H:%M} Tehran", "d", 'text-anchor="end"')
+        + text(805, HEIGHT + 20, f"last sync: {now:%Y-%m-%d %H:%M} Tehran", "d", 'text-anchor="end"')
         + "</g></svg>"
     )
     with open("card.svg", "w", encoding="utf-8") as f:
